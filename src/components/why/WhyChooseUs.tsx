@@ -92,11 +92,11 @@ const WHY_US_ORBITAL_DATA: TimelineItem[] = [
 
 export const WhyChooseUs: React.FC = () => {
   return (
-    <section id="why-us" className="relative py-24 bg-white border-b border-neutral-200/80">
+    <section id="why-us" className="relative py-16 sm:py-20 lg:py-24 bg-white border-b border-neutral-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold text-neutral-900 tracking-tight leading-tight font-display">
             Less chasing.<br />
             <span className="text-neutral-400">More clarity.</span>
@@ -108,14 +108,14 @@ export const WhyChooseUs: React.FC = () => {
         </div>
 
         {/* 3D Radial Orbital Timeline — Light Mode Interactive System */}
-        <div className="mb-16">
-          <div className="mb-4 flex items-center justify-between text-xs text-neutral-500 font-mono px-2">
+        <div className="mb-12 sm:mb-16">
+          <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-neutral-500 font-mono px-1 sm:px-2">
             <div className="flex items-center space-x-2">
-              <Orbit className="w-3.5 h-3.5 text-[#D97706] animate-spin" style={{ animationDuration: '14s' }} />
+              <Orbit className="w-3.5 h-3.5 text-[#D97706] animate-spin shrink-0" style={{ animationDuration: '14s' }} />
               <span className="font-semibold text-neutral-700">Interactive 6-Pillar Radial Orbit</span>
             </div>
-            <span className="hidden sm:inline-block text-neutral-400">
-              Click any node to inspect connected capabilities
+            <span className="text-[11px] sm:text-xs text-neutral-400">
+              Tap any node to inspect connected capabilities
             </span>
           </div>
 
@@ -136,7 +136,7 @@ export const WhyChooseUs: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="p-8 rounded-2xl bg-[#FAFAF9] border border-neutral-200/80 hover:border-neutral-400 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+              className="p-6 sm:p-8 rounded-2xl bg-[#FAFAF9] border border-neutral-200/80 hover:border-neutral-400 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <span className="text-2xl font-black font-mono text-neutral-300 group-hover:text-[#D97706] transition-colors">

@@ -962,7 +962,7 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
               </div>
 
               {/* 2:3 Grid Cards with Framer Motion Hover */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
                 {PROJECT_TYPE_OPTIONS.map((item) => {
                   const isSelected = selectedTypes.includes(item.key);
                   const Icon = item.icon;
@@ -1056,7 +1056,7 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
               </div>
 
               {/* Scrollable Container */}
-              <div className="max-h-[310px] overflow-y-auto space-y-4 pr-1.5 scrollbar-thin">
+              <div className="max-h-[40dvh] sm:max-h-[310px] overflow-y-auto space-y-4 pr-1.5 scrollbar-thin">
                 {selectedTypes.map((catKey) => {
                   const deliverables = PROJECT_DELIVERABLES[catKey] || [];
 
@@ -1276,30 +1276,30 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                   </div>
                 </div>
 
-                <div className="text-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-display">
+                <div className="text-xs space-y-2 sm:space-y-1.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-display shrink-0">
                       Categories
                     </span>
-                    <span className="font-semibold text-neutral-900">
+                    <span className="font-semibold text-neutral-900 sm:text-right">
                       {selectedTypes.join(', ')}
                     </span>
                   </div>
 
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-0.5 sm:gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-display shrink-0 mt-0.5">
                       Deliverables ({selectedDeliverables.length})
                     </span>
-                    <span className="text-[11px] text-neutral-600 text-right leading-relaxed font-subheading">
+                    <span className="text-[11px] text-neutral-600 sm:text-right leading-relaxed font-subheading">
                       {selectedDeliverables.join(', ')}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-display">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-display shrink-0">
                       Urgency
                     </span>
-                    <span className="font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/80 text-[11px]">
+                    <span className="font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/80 text-[11px] self-start sm:self-auto">
                       {selectedUrgency}
                     </span>
                   </div>

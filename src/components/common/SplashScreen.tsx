@@ -155,19 +155,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
             +
           </div>
 
-          {/* Top HUD Telemetry Bar */}
-          <div className="absolute top-6 left-0 right-0 px-8 flex items-center justify-between pointer-events-none text-[10px] font-mono tracking-widest text-neutral-400 uppercase">
-            <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-1.5 bg-[#18181B] inline-block" />
-              <span className="font-semibold text-neutral-700">Capture Creatives</span>
-              <span className="text-neutral-300">/</span>
-              <span className="text-neutral-400 hidden sm:inline">Brand Identity System</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-              <span>SEQ // 01 · 24FPS</span>
-            </div>
-          </div>
+
 
           {/* =============================================================== */}
           {/* MAIN VECTOR MOTION GRAPHICS STAGE                               */}

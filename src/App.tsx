@@ -72,7 +72,7 @@ export const App: React.FC = () => {
   // If on /projects route, render dedicated category-wise Projects page
   if (isProjectsRoute) {
     return (
-      <div className="min-h-screen bg-[#FAFAF9] text-[#18181B] font-sans antialiased selection:bg-neutral-900 selection:text-white relative">
+      <div className="min-h-[100dvh] bg-[#FAFAF9] text-[#18181B] font-sans antialiased selection:bg-neutral-900 selection:text-white relative">
         <Navbar
           onOpenInquiry={handleOpenInquiry}
           currentRoute="projects"
@@ -110,7 +110,7 @@ export const App: React.FC = () => {
 
   // Standard Main Site route (/)
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-[#18181B] font-sans antialiased selection:bg-neutral-900 selection:text-white relative">
+    <div className="min-h-[100dvh] bg-[#FAFAF9] text-[#18181B] font-sans antialiased selection:bg-neutral-900 selection:text-white relative">
       
       {/* Entrance Splash Screen */}
       {!splashFinished && (

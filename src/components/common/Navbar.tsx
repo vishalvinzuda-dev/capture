@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 
 interface NavbarProps {
   onOpenInquiry: (service?: string) => void;
@@ -14,7 +14,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'home' | 'projects' | 'about'>(
     currentRoute === 'projects' ? 'projects' : 'home'
   );
@@ -34,7 +33,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const handleNavClick = (tab: 'home' | 'projects' | 'about') => {
     setActiveTab(tab);
-    setMobileMenuOpen(false);
 
     if (onNavigate) {
       onNavigate(tab);
@@ -82,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-8 h-8 object-contain transition-transform group-hover:scale-105"
             />
             <span
-              className="text-base text-neutral-900 tracking-tight"
+              className="text-sm sm:text-base text-neutral-900 tracking-tight whitespace-nowrap"
               style={{ fontFamily: "'Quicksand', sans-serif", fontWeight: 600 }}
             >
               capture creatives
@@ -140,8 +138,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </nav>
 
-          {/* Right Action CTA: Start a Project */}
-          <div className="hidden sm:flex items-center">
+          {/* Right Action CTA: Start a Project (Desktop/Tablet) & Inquire Only (Mobile) */}
+          <div className="hidden md:flex items-center">
             <button
               onClick={() => onOpenInquiry()}
               className="px-5 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-xl text-xs font-semibold tracking-wide transition-all shadow-xs hover:shadow flex items-center space-x-1.5"
@@ -151,91 +149,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <div className="flex items-center space-x-2 lg:hidden">
+          <div className="flex items-center md:hidden">
             <button
               onClick={() => onOpenInquiry()}
-              className="px-3 py-1.5 bg-neutral-900 text-white rounded-lg text-xs font-semibold sm:hidden"
+              className="px-4 py-2 min-h-[40px] bg-neutral-900 hover:bg-neutral-800 text-white rounded-xl text-xs font-semibold tracking-wide transition-all shadow-xs"
             >
               Inquire
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-neutral-700 hover:bg-neutral-100 border border-neutral-200"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </header>
-
-      {/* Mobile Fullscreen Menu Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 pt-24 pb-8 px-6 bg-white/98 backdrop-blur-xl flex flex-col justify-between lg:hidden"
-          >
-            <div className="space-y-4">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Navigation</p>
-              <div className="flex flex-col space-y-2">
-                <button
-                  onClick={() => handleNavClick('home')}
-                  className={`text-left py-3 px-4 rounded-xl text-lg font-bold font-display flex items-center justify-between ${
-                    activeTab === 'home'
-                      ? 'bg-neutral-900 text-white'
-                      : 'text-neutral-900 hover:bg-neutral-100'
-                  }`}
-                >
-                  <span>Home</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-70" />
-                </button>
-
-                <button
-                  onClick={() => handleNavClick('projects')}
-                  className={`text-left py-3 px-4 rounded-xl text-lg font-bold font-display flex items-center justify-between ${
-                    activeTab === 'projects'
-                      ? 'bg-neutral-900 text-white'
-                      : 'text-neutral-900 hover:bg-neutral-100'
-                  }`}
-                >
-                  <span>Project</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-70" />
-                </button>
-
-                <button
-                  onClick={() => handleNavClick('about')}
-                  className={`text-left py-3 px-4 rounded-xl text-lg font-bold font-display flex items-center justify-between ${
-                    activeTab === 'about'
-                      ? 'bg-neutral-900 text-white'
-                      : 'text-neutral-900 hover:bg-neutral-100'
-                  }`}
-                >
-                  <span>About Us</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-70" />
-                </button>
-              </div>
-            </div>
-
-            <div className="pt-6 border-t border-neutral-200">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenInquiry();
-                }}
-                className="w-full py-3 bg-neutral-900 text-white rounded-xl text-sm font-semibold tracking-wide flex items-center justify-center space-x-2"
-              >
-                <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 };

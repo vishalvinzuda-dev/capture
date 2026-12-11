@@ -11,14 +11,14 @@ import { ProjectInquiryWizard } from '../common/ProjectInquiryWizard';
 
 export const ContactSection: React.FC = () => {
   return (
-    <section id="contact" className="relative py-24 bg-[#FAFAF9] overflow-hidden">
+    <section id="contact" className="relative py-16 sm:py-20 lg:py-24 bg-[#FAFAF9] overflow-hidden">
       {/* Background radial glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-linear-to-b from-amber-500/5 via-amber-500/0 to-transparent pointer-events-none blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 lg:mb-16">
           <motion.h2
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -40,11 +40,11 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* 2-Column Responsive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Direct Studio Meta & Interactive Globe */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-7 sm:p-8 rounded-3xl bg-white border border-neutral-200/90 shadow-xs space-y-6">
+            <div className="p-5 sm:p-7 lg:p-8 rounded-3xl bg-white border border-neutral-200/90 shadow-xs space-y-5 sm:space-y-6">
               
               {/* Heading */}
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 font-display">
@@ -63,9 +63,9 @@ export const ContactSection: React.FC = () => {
                   <div className="w-9 h-9 rounded-xl bg-neutral-100 flex items-center justify-center text-neutral-700 shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="block text-[10px] font-mono text-neutral-400 uppercase">Direct Email</span>
-                    <span className="font-semibold text-neutral-900 text-sm group-hover:underline">
+                    <span className="font-semibold text-neutral-900 text-sm group-hover:underline break-all sm:break-normal">
                       {COMPANY_INFO.email}
                     </span>
                   </div>
@@ -128,19 +128,12 @@ export const ContactSection: React.FC = () => {
 
             </div>
 
-            {/* Operating Hours & Availability Status */}
-            <div className="p-5 rounded-2xl bg-white border border-neutral-200 text-xs text-neutral-600 flex items-center justify-between">
-              <div className="flex items-center space-x-2.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-medium text-neutral-800">{COMPANY_INFO.availability}</span>
-              </div>
-              <span className="font-mono text-neutral-400 text-[11px]">Mon — Sat</span>
-            </div>
+
           </div>
 
           {/* Right Column: Premium Elevated Inquiry Form with Step-by-Step Questionnaire */}
           <div className="lg:col-span-7">
-            <div className="relative rounded-3xl bg-white border border-neutral-200/90 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.03)] p-7 sm:p-9 lg:p-10 overflow-hidden">
+            <div className="relative rounded-3xl bg-white border border-neutral-200/90 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.03)] p-5 sm:p-8 lg:p-10 overflow-hidden">
               
               {/* Amber Accent Top Bar */}
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500/10 via-amber-500/70 to-amber-500/10" />

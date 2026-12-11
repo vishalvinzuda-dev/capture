@@ -39,9 +39,35 @@ export default function RadialOrbitalTimeline({
     y: 0,
   });
   const [activeNodeId, setActiveNodeId] = useState<number | null>(null);
+  const [orbitRadius, setOrbitRadius] = useState<number>(200);
   const containerRef = useRef<HTMLDivElement>(null);
   const orbitRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<number, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateRadius = () => {
+      const w = el.clientWidth;
+      if (w < 420) {
+        setOrbitRadius(108);
+      } else if (w < 640) {
+        setOrbitRadius(145);
+      } else {
+        setOrbitRadius(200);
+      }
+    };
+
+    updateRadius();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateRadius) : null;
+    ro?.observe(el);
+    window.addEventListener("resize", updateRadius);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", updateRadius);
+    };
+  }, []);
 
   const handleContainerClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === containerRef.current || e.target === orbitRef.current) {
@@ -144,7 +170,7 @@ export default function RadialOrbitalTimeline({
 
   const calculateNodePosition = (index: number, total: number) => {
     const angle = ((index / total) * 360 + rotationAngle) % 360;
-    const radius = 200;
+    const radius = orbitRadius;
     const radian = (angle * Math.PI) / 180;
 
     const x = radius * Math.cos(radian) + centerOffset.x;
@@ -196,9 +222,15 @@ export default function RadialOrbitalTimeline({
     }
   };
 
+  const activeMobileItem = activeNodeId
+    ? timelineData.find((item) => item.id === activeNodeId) || null
+    : null;
+
   return (
     <div
-      className={`w-full h-[650px] sm:h-[750px] flex flex-col items-center justify-center overflow-hidden relative select-none rounded-3xl ${
+      className={`w-full ${
+        activeMobileItem ? "min-h-[580px] sm:h-[700px]" : "h-[460px] sm:h-[700px]"
+      } lg:h-[750px] flex flex-col items-center justify-center overflow-hidden relative select-none rounded-3xl ${
         isLight
           ? "bg-gradient-to-b from-neutral-50/50 via-white to-neutral-50/80 border border-neutral-200/90 text-neutral-900 shadow-sm"
           : "bg-black border border-amber-900/40 text-white"
@@ -206,7 +238,7 @@ export default function RadialOrbitalTimeline({
       ref={containerRef}
       onClick={handleContainerClick}
     >
-      <div className="relative w-full max-w-4xl h-full flex items-center justify-center">
+      <div className="relative w-full max-w-4xl flex-1 sm:h-full flex items-center justify-center">
         <div
           className="absolute w-full h-full flex items-center justify-center"
           ref={orbitRef}
@@ -217,25 +249,25 @@ export default function RadialOrbitalTimeline({
         >
           {/* Center Glowing Hub */}
           <div
-            className={`absolute w-16 h-16 rounded-full animate-pulse flex items-center justify-center z-10 shadow-xl ${
+            className={`absolute w-14 h-14 sm:w-16 sm:h-16 rounded-full animate-pulse flex items-center justify-center z-10 shadow-xl ${
               isLight
                 ? "bg-gradient-to-br from-[#F9BA1D] via-[#D97706] to-[#B45309] shadow-amber-500/30"
                 : "bg-gradient-to-br from-[#FDE047] via-[#F9BA1D] to-[#D97706] shadow-amber-500/40"
             }`}
           >
             <div
-              className={`absolute w-20 h-20 rounded-full border animate-ping opacity-60 ${
+              className={`absolute w-18 h-18 sm:w-20 sm:h-20 rounded-full border animate-ping opacity-60 ${
                 isLight ? "border-amber-400/50" : "border-white/20"
               }`}
             ></div>
             <div
-              className={`absolute w-24 h-24 rounded-full border animate-ping opacity-40 ${
+              className={`absolute w-22 h-22 sm:w-24 sm:h-24 rounded-full border animate-ping opacity-40 ${
                 isLight ? "border-amber-300/40" : "border-white/10"
               }`}
               style={{ animationDelay: "0.5s" }}
             ></div>
             <div
-              className={`w-8 h-8 rounded-full backdrop-blur-md shadow-inner ${
+              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full backdrop-blur-md shadow-inner ${
                 isLight ? "bg-white/90" : "bg-white/80"
               }`}
             ></div>
@@ -243,9 +275,13 @@ export default function RadialOrbitalTimeline({
 
           {/* Orbital Guide Ring */}
           <div
-            className={`absolute w-96 h-96 rounded-full border ${
+            className={`absolute rounded-full border ${
               isLight ? "border-neutral-300/80 border-dashed" : "border-white/10"
             }`}
+            style={{
+              width: `${orbitRadius * 2}px`,
+              height: `${orbitRadius * 2}px`,
+            }}
           ></div>
 
           {timelineData.map((item, index) => {
@@ -318,8 +354,8 @@ export default function RadialOrbitalTimeline({
                 {/* Node Text Label */}
                 <div
                   className={`
-                  absolute top-12 left-1/2 -translate-x-1/2 whitespace-nowrap
-                  text-xs font-semibold tracking-wider transition-all duration-300
+                  absolute top-11 sm:top-12 left-1/2 -translate-x-1/2 max-w-[92px] sm:max-w-none truncate sm:whitespace-nowrap text-center
+                  text-[10px] sm:text-xs font-semibold tracking-wider transition-all duration-300
                   ${
                     isLight
                       ? isExpanded
@@ -338,10 +374,10 @@ export default function RadialOrbitalTimeline({
                   {item.title}
                 </div>
 
-                {/* Node Expanded Card */}
+                {/* Node Expanded Card (Tablet & Desktop Floating Popover) */}
                 {isExpanded && (
                   <div
-                    className={`absolute top-20 left-1/2 -translate-x-1/2 w-72 rounded-2xl border backdrop-blur-xl shadow-2xl overflow-visible z-50 p-4 ${
+                    className={`hidden sm:block absolute top-20 left-1/2 -translate-x-1/2 w-72 rounded-2xl border backdrop-blur-xl shadow-2xl overflow-visible z-50 p-4 ${
                       isLight
                         ? "bg-white/95 border-neutral-200/90 text-neutral-900 shadow-amber-500/15"
                         : "bg-black/90 border-white/30 shadow-white/10 text-white"
@@ -490,6 +526,67 @@ export default function RadialOrbitalTimeline({
           })}
         </div>
       </div>
+
+      {/* Mobile Bottom Inspector Card (prevents edge clipping on small screens) */}
+      {activeMobileItem && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className={`sm:hidden w-[calc(100%-1.5rem)] mx-3 mb-3 rounded-2xl border backdrop-blur-xl shadow-xl z-40 p-4 ${
+            isLight
+              ? "bg-white/95 border-neutral-200/90 text-neutral-900"
+              : "bg-black/90 border-white/30 text-white"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <span
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${getStatusStyles(
+                activeMobileItem.status
+              )}`}
+            >
+              {activeMobileItem.status === "completed"
+                ? "COMPLETE"
+                : activeMobileItem.status === "in-progress"
+                ? "IN PROGRESS"
+                : "PENDING"}
+            </span>
+            <button
+              type="button"
+              onClick={() => toggleItem(activeMobileItem.id)}
+              className={`text-[11px] font-mono px-2 py-1 rounded-lg ${
+                isLight ? "text-neutral-500 hover:bg-neutral-100" : "text-white/60 hover:bg-white/10"
+              }`}
+            >
+              Close
+            </button>
+          </div>
+          <h3 className="text-sm font-bold font-display">{activeMobileItem.title}</h3>
+          <p className={`text-xs mt-1 leading-relaxed ${isLight ? "text-neutral-600" : "text-white/80"}`}>
+            {activeMobileItem.content}
+          </p>
+          {activeMobileItem.relatedIds.length > 0 && (
+            <div className="mt-3 pt-2.5 border-t border-neutral-200/60 flex flex-wrap gap-1.5">
+              {activeMobileItem.relatedIds.map((relatedId) => {
+                const relatedItem = timelineData.find((i) => i.id === relatedId);
+                return (
+                  <button
+                    key={relatedId}
+                    type="button"
+                    className={`flex items-center min-h-[32px] px-2.5 py-1 text-[11px] rounded-lg border transition-all ${
+                      isLight
+                        ? "border-amber-200 bg-amber-50/70 text-[#B45309]"
+                        : "border-white/20 text-white/80"
+                    }`}
+                    onClick={() => toggleItem(relatedId)}
+                  >
+                    {relatedItem?.title}
+                    <ArrowRight size={10} className="ml-1" />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

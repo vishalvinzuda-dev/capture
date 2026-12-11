@@ -840,7 +840,7 @@ export const MeelyPage: React.FC = () => {
       <section ref={stackedContainerRef} className="relative w-full bg-black">
         <div
           ref={pinnedViewportRef}
-          className="h-screen w-full relative overflow-hidden bg-black cursor-crosshair select-none"
+          className="h-[100dvh] w-full relative overflow-hidden bg-black cursor-crosshair select-none"
         >
           {/* ======================================================================= */}
           {/* STACK LAYER 1: Phase 1 (Exterior Approach Canvas 0..47)                 */}
@@ -970,12 +970,12 @@ export const MeelyPage: React.FC = () => {
           {/* FLOATING INTERACTIVE STAGE HUD DOCK (Motion UI)                         */}
           {/* Interactive Stage Jump with animated spring layout indicator            */}
           {/* ======================================================================= */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 text-center pointer-events-auto">
-            <div className="px-3 py-2 rounded-full bg-black/85 backdrop-blur-2xl border border-white/15 shadow-[0_15px_40px_rgba(0,0,0,0.9)] flex items-center gap-1 sm:gap-2">
+          <div className="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-40 text-center pointer-events-auto max-w-[calc(100vw-1rem)]">
+            <div className="px-2 sm:px-3 py-1.5 sm:py-2 rounded-full bg-black/85 backdrop-blur-2xl border border-white/15 shadow-[0_15px_40px_rgba(0,0,0,0.9)] flex items-center gap-0.5 sm:gap-2 overflow-x-auto no-scrollbar">
               {/* Stage 1 Button */}
               <button
                 onClick={() => handleJumpToStage(1)}
-                className={`relative px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider transition-colors duration-200 flex items-center gap-1.5 ${
+                className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono uppercase tracking-wider transition-colors duration-200 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 ${
                   activeStage === 1 ? "text-amber-300 font-semibold" : "text-white/50 hover:text-white"
                 }`}
               >
@@ -995,7 +995,7 @@ export const MeelyPage: React.FC = () => {
               {/* Stage 2 Button */}
               <button
                 onClick={() => handleJumpToStage(2)}
-                className={`relative px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider transition-colors duration-200 flex items-center gap-1.5 ${
+                className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono uppercase tracking-wider transition-colors duration-200 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 ${
                   activeStage === 2 ? "text-amber-300 font-semibold" : "text-white/50 hover:text-white"
                 }`}
               >
@@ -1015,7 +1015,7 @@ export const MeelyPage: React.FC = () => {
               {/* Stage 3 Button */}
               <button
                 onClick={() => handleJumpToStage(3)}
-                className={`relative px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider transition-colors duration-200 flex items-center gap-1.5 ${
+                className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono uppercase tracking-wider transition-colors duration-200 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 ${
                   activeStage === 3 ? "text-amber-300 font-semibold" : "text-white/50 hover:text-white"
                 }`}
               >

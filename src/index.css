@@ -41,6 +41,10 @@
     --font-dm-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   }
 
+  html {
+    scroll-padding-top: 5rem;
+  }
+
   body {
     font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
     background-color: #FAFAF9;
@@ -180,4 +184,12 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

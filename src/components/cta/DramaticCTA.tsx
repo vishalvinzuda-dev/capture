@@ -9,10 +9,10 @@ interface DramaticCTAProps {
 
 export const DramaticCTA: React.FC<DramaticCTAProps> = ({ onOpenInquiry }) => {
   return (
-    <section className="relative py-24 bg-white border-y border-neutral-200/80 overflow-hidden">
+    <section className="relative py-16 sm:py-20 lg:py-24 bg-white border-y border-neutral-200/80 overflow-hidden">
       {/* Background Graphic Lines */}
       <div className="absolute inset-0 bg-dot-subtle opacity-60 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gradient-to-r from-amber-200/35 via-amber-100/20 to-amber-200/30 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] sm:w-[600px] h-[220px] sm:h-[300px] bg-gradient-to-r from-amber-200/35 via-amber-100/20 to-amber-200/30 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         
@@ -21,7 +21,7 @@ export const DramaticCTA: React.FC<DramaticCTAProps> = ({ onOpenInquiry }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-neutral-900 tracking-tight leading-tight font-display"
+          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-neutral-900 tracking-tight leading-tight font-display"
         >
           HAVE AN IDEA?<br />
           <span className="text-[#D97706]">LET'S MAKE IT REAL.</span>
